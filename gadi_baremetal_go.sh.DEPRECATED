@@ -1,0 +1,10 @@
+#!/bin/bash
+
+module load petsc/3.21.3 python3/3.11.7 openmpi/4.1.7 python3-as-python hdf5/1.12.2p
+
+env
+cat timed_model.py
+
+# argument '-B' to python3 disables .pyc files on import
+export TIME_LAUNCH_MPI=`date +%s%N | cut -b1-13`
+mpiexec -x LD_PRELOAD=libmpi.so -n ${NTASKS} bash -c "TIME_LAUNCH_PYTHON=\`date +%s%N | cut -b1-13\` python3 -B timed_model.py"
